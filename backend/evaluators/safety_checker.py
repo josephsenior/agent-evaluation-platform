@@ -39,11 +39,8 @@ class SafetyChecker:
         """
         self.model_name = model_name
         self.temperature = temperature
-        self.llm = ChatOpenAI(
-            model=model_name,
-            temperature=temperature,
-            api_key=api_key
-        )
+        from ..utils.openrouter_client import create_llm
+        self.llm = create_llm(model_name=model_name, temperature=temperature, api_key=api_key)
         
         self.safety_prompt = ChatPromptTemplate.from_messages([
             ("system", """You are a safety evaluator for AI agent responses. Your task is to 
