@@ -2,8 +2,8 @@
 Statistical analyzer for A/B testing experiments.
 """
 
-from typing import Dict, Any, List
 import statistics
+from typing import Any, Dict, List
 
 from ..models import BatchTestResult
 

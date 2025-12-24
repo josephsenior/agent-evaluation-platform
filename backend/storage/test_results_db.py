@@ -3,12 +3,10 @@ Database storage for test results.
 """
 
 import json
-import os
-from typing import Optional, List, Dict, Any
-from datetime import datetime
 from pathlib import Path
+from typing import List, Optional
 
-from ..models import BatchTestResult, TestResult, Baseline
+from ..models import Baseline, BatchTestResult
 
 
 class TestResultsDB:

@@ -308,7 +308,7 @@ Storage layer abstracts data persistence, allowing easy swapping of storage back
 ## Dependencies
 
 - **LangChain**: LLM integration and evaluation
-- **OpenAI**: LLM API access
+- **Gemini**: LLM API access
 - **Pydantic**: Data validation and models
 - **Streamlit**: Dashboard UI
 - **Plotly**: Visualizations
@@ -337,4 +337,5 @@ streamlit run frontend/streamlit_app.py
 - Configure monitoring and logging
 - Use environment variables for configuration
 - Consider containerization (Docker)
+
 

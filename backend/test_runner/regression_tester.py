@@ -2,10 +2,9 @@
 Regression tester for comparing current results with baselines.
 """
 
-from typing import Dict, Any, List, Optional
-from datetime import datetime
+from typing import Any, Dict, Optional
 
-from ..models import BatchTestResult, Baseline, TestResult, TestStatus
+from ..models import Baseline, BatchTestResult
 from ..storage.test_results_db import TestResultsDB
 
 

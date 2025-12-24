@@ -2,26 +2,26 @@
 Streamlit dashboard for the Agent Evaluation & Testing Platform.
 """
 
-import streamlit as st
 import json
 import os
-from pathlib import Path
-from typing import Dict, Any, List, Optional
-import plotly.graph_objects as go
-import plotly.express as px
-import pandas as pd
 
 # Add parent directory to path
 import sys
+from pathlib import Path
+from typing import Optional
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from backend.models import TestCase, TestSuite, BatchTestResult, TestStatus
-from backend.test_runner import BatchRunner, TestExecutor
+from backend.benchmarking import BaselineManager, PerformanceTracker
 from backend.evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
-from backend.benchmarking import BaselineManager, ModelComparator, PerformanceTracker
-from backend.ab_testing import ExperimentManager
-from backend.storage import TestResultsDB, MetricsStorage
-
+from backend.models import BatchTestResult, TestSuite
+from backend.storage import MetricsStorage, TestResultsDB
+from backend.test_runner import BatchRunner
 
 # Page configuration
 st.set_page_config(
@@ -71,10 +71,10 @@ def main():
     )
     
     # Get API key
-    api_key = st.sidebar.text_input("OpenAI API Key", type="password", help="Required for LLM evaluation")
+    api_key = st.sidebar.text_input("Gemini API Key", type="password", help="Required for LLM evaluation")
     if not api_key:
-        st.sidebar.warning("Enter your OpenAI API key to use LLM evaluation")
-        api_key = os.getenv("OPENAI_API_KEY")
+        st.sidebar.warning("Enter your Gemini API key to use LLM evaluation")
+        api_key = os.getenv("GEMINI_API_KEY")
     
     if page == "Test Runner":
         show_test_runner(api_key)
@@ -137,7 +137,7 @@ def show_test_runner(api_key: Optional[str]):
         # Run tests
         if st.button("Run Test Suite", type="primary"):
             if not api_key:
-                st.error("OpenAI API key is required for LLM evaluation")
+                st.error("Gemini API key is required for LLM evaluation")
                 return
             
             with st.spinner("Running tests..."):
@@ -305,14 +305,11 @@ def show_ab_testing(api_key: Optional[str]):
     test_suite_file = st.file_uploader("Upload Test Suite", type=["json"])
     
     if test_suite_file and experiment_name:
-        test_suite_data = json.load(test_suite_file)
-        test_suite = TestSuite(**test_suite_data)
-        
         st.write("**Variant A Configuration**")
-        variant_a_model = st.selectbox("Model A", ["gpt-4", "gpt-3.5-turbo"], key="model_a")
+        st.selectbox("Model A", ["gpt-4", "gpt-3.5-turbo"], key="model_a")
         
         st.write("**Variant B Configuration**")
-        variant_b_model = st.selectbox("Model B", ["gpt-4", "gpt-3.5-turbo"], key="model_b")
+        st.selectbox("Model B", ["gpt-4", "gpt-3.5-turbo"], key="model_b")
         
         if st.button("Run A/B Test"):
             st.info("A/B testing execution coming soon!")
@@ -341,4 +338,3 @@ def show_performance_tracking():
 
 if __name__ == "__main__":
     main()
-

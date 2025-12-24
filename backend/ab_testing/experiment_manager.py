@@ -2,12 +2,12 @@
 Experiment manager for A/B testing agent configurations.
 """
 
-from typing import Dict, Any, Callable, Optional
 from datetime import datetime
+from typing import Any, Dict, Optional
 
-from ..models import Experiment, TestSuite, BatchTestResult
-from ..test_runner import BatchRunner
 from ..evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
+from ..models import BatchTestResult, Experiment, TestSuite
+from ..test_runner import BatchRunner
 from .statistical_analyzer import StatisticalAnalyzer
 
 

@@ -3,11 +3,10 @@ Test executor for running individual test cases.
 """
 
 import time
-from typing import Dict, Any, Optional, Callable
-from datetime import datetime
+from typing import Callable, Dict, Optional
 
-from ..models import TestCase, TestResult, TestStatus, EvaluationResult
 from ..evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
+from ..models import EvaluationResult, TestCase, TestResult, TestStatus
 
 
 class TestExecutor:

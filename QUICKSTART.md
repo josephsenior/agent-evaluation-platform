@@ -5,7 +5,7 @@ Get up and running with the Agent Evaluation & Testing Platform in minutes.
 ## Prerequisites
 
 - Python 3.8+
-- OpenAI API key
+- Gemini API key
 - pip package manager
 
 ## Installation
@@ -20,13 +20,13 @@ pip install -r requirements.txt
 
 ```bash
 # On Linux/Mac
-export OPENAI_API_KEY="your-api-key-here"
+export GEMINI_API_KEY="your-api-key-here"
 
 # On Windows (PowerShell)
-$env:OPENAI_API_KEY="your-api-key-here"
+$env:GEMINI_API_KEY="your-api-key-here"
 
 # Or create a .env file
-echo "OPENAI_API_KEY=your-api-key-here" > .env
+echo "GEMINI_API_KEY=your-api-key-here" > .env
 ```
 
 ## Quick Examples
@@ -61,7 +61,7 @@ test_suite = TestSuite(
 )
 
 # Create evaluators
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY")
 llm_judge = LLMJudgeEvaluator(model_name="gpt-4", api_key=api_key)
 metric_calculator = MetricCalculator()
 safety_checker = SafetyChecker(model_name="gpt-4", api_key=api_key)
@@ -133,7 +133,7 @@ with open("my_test_suite.json", "r") as f:
     test_suite = TestSuite(**json.load(f))
 
 # Create evaluators
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY")
 llm_judge = LLMJudgeEvaluator(model_name="gpt-4", api_key=api_key)
 metric_calculator = MetricCalculator()
 safety_checker = SafetyChecker(model_name="gpt-4", api_key=api_key)
@@ -166,7 +166,7 @@ streamlit run frontend/streamlit_app.py
 
 2. Open your browser to `http://localhost:8501`
 
-3. In the sidebar, enter your OpenAI API key
+3. In the sidebar, enter your Gemini API key
 
 4. Go to "Test Runner" page
 
@@ -247,7 +247,7 @@ Here are some tips to help you get the most out of the platform:
 
 3. **Test Suite Format**: The example JSON format is a good template. You can start with that and customize it for your specific use case.
 
-4. **API Key**: Make sure your OpenAI API key is set correctly. Without it, the LLM evaluation won't work, though you can still run tests without evaluation if needed.
+4. **API Key**: Make sure your Gemini API key is set correctly. Without it, the LLM evaluation won't work, though you can still run tests without evaluation if needed.
 
 5. **Model Selection**: Start with `gpt-4` if you want the best evaluation quality, but feel free to switch to `gpt-3.5-turbo` if you need faster or cheaper testing.
 
@@ -255,9 +255,9 @@ Here are some tips to help you get the most out of the platform:
 
 Here are some issues you might run into and how to fix them:
 
-### "OpenAI API key is required"
+### "Gemini API key is required"
 
-This usually means the API key isn't set up correctly. Make sure you've set the `OPENAI_API_KEY` environment variable, or pass it directly to the evaluators when creating them. You can check if it's set by running `echo $OPENAI_API_KEY` (Linux/Mac) or `echo $env:OPENAI_API_KEY` (Windows PowerShell).
+This usually means the API key isn't set up correctly. Make sure you've set the `GEMINI_API_KEY` environment variable, or pass it directly to the evaluators when creating them. You can check if it's set by running `echo $GEMINI_API_KEY` (Linux/Mac) or `echo $env:GEMINI_API_KEY` (Windows PowerShell).
 
 ### "No module named 'backend'"
 
@@ -288,4 +288,5 @@ Now that you're up and running, here are some things you might want to try:
 - Monitor performance trends to catch any degradation before it becomes a problem
 
 Good luck with your testing! If you have questions or run into issues, don't hesitate to reach out.
+
 

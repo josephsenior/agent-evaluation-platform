@@ -2,17 +2,17 @@
 Example of loading and running a test suite from JSON file.
 """
 
+import json
 import os
 import sys
-import json
 from pathlib import Path
 
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from backend.evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 from backend.models import TestSuite
 from backend.test_runner import BatchRunner
-from backend.evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 
 
 def simple_agent(query: str) -> str:
@@ -27,9 +27,9 @@ def main():
     print("=" * 70)
     
     # Get API key
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        print("Warning: OPENAI_API_KEY not set.")
+        print("Warning: GEMINI_API_KEY not set.")
         return
     
     # Load test suite
@@ -83,4 +83,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

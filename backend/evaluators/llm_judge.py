@@ -4,12 +4,12 @@ LLM-as-a-Judge evaluator for agent responses.
 
 import json
 import re
-from typing import Dict, Any, Optional, List
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
+from typing import Any, Dict, Optional
 
-from ..models import EvaluationResult, EvaluationMetric
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+
+from ..models import EvaluationResult
 
 
 class LLMJudgeEvaluator:
@@ -34,9 +34,9 @@ class LLMJudgeEvaluator:
         Initialize the LLM Judge Evaluator.
         
         Args:
-            model_name: OpenAI model to use for evaluation
+            model_name: Gemini model to use for evaluation
             temperature: LLM temperature (lower for more consistent scoring)
-            api_key: OpenAI API key
+            api_key: Gemini API key
         """
         self.model_name = model_name
         self.temperature = temperature
@@ -185,4 +185,5 @@ Evaluate this response and provide scores in JSON format.""")
             "winner": winner,
             "score_difference": abs(score_a - score_b)
         }
+
 

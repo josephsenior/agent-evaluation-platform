@@ -2,9 +2,10 @@
 Data models for the Agent Evaluation & Testing Platform.
 """
 
-from typing import Dict, Any, List, Optional, Union
 from datetime import datetime
 from enum import Enum
+from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 

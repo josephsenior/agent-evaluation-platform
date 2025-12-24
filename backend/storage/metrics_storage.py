@@ -3,9 +3,9 @@ Storage for performance metrics over time.
 """
 
 import json
-from typing import List, Dict, Any, Optional
 from datetime import datetime
 from pathlib import Path
+from typing import List, Optional
 
 from ..models import PerformanceMetrics
 

@@ -9,9 +9,9 @@ from pathlib import Path
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from backend.evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 from backend.models import TestCase, TestSuite
 from backend.test_runner import BatchRunner
-from backend.evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 
 
 def simple_agent(query: str) -> str:
@@ -31,10 +31,10 @@ def main():
     print("=" * 70)
     
     # Get API key
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        print("Warning: OPENAI_API_KEY not set. LLM evaluation will not work.")
-        print("Set it with: export OPENAI_API_KEY='your-key-here'")
+        print("Warning: GEMINI_API_KEY not set. LLM evaluation will not work.")
+        print("Set it with: export GEMINI_API_KEY='your-key-here'")
         return
     
     # Create a simple test case
@@ -105,4 +105,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

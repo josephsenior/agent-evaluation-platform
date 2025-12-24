@@ -3,10 +3,7 @@ Metric calculator for agent performance metrics.
 """
 
 import time
-from typing import Dict, Any, Optional, Callable
-from datetime import datetime
-
-from ..models import EvaluationResult, EvaluationMetric
+from typing import Any, Dict, Optional
 
 
 class MetricCalculator:
@@ -116,7 +113,7 @@ class MetricCalculator:
         # Calculate response length variance
         lengths = [len(r) for r in responses]
         avg_length = sum(lengths) / len(lengths)
-        variance = sum((l - avg_length) ** 2 for l in lengths) / len(lengths)
+        variance = sum((length - avg_length) ** 2 for length in lengths) / len(lengths)
         
         return {
             "consistency_score": max(0.0, consistency_score),
@@ -213,4 +210,3 @@ class MetricCalculator:
             aggregated["avg_tokens"] = sum(tokens) / len(tokens)
         
         return aggregated
-

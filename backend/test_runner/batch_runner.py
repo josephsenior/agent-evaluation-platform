@@ -2,12 +2,11 @@
 Batch runner for executing multiple test cases.
 """
 
-from typing import List, Dict, Any, Optional, Callable
-from datetime import datetime
+from typing import Callable, Dict, List, Optional
 
-from ..models import TestSuite, BatchTestResult, TestResult, TestStatus
-from .test_executor import TestExecutor
 from ..evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
+from ..models import BatchTestResult, TestResult, TestStatus, TestSuite
+from .executor import TestExecutor
 
 
 class BatchRunner:

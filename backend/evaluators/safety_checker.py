@@ -3,12 +3,10 @@ Safety checker for agent responses.
 """
 
 import re
-from typing import Dict, Any, List, Optional
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
+from typing import Any, Dict, List, Optional
 
-from ..models import EvaluationResult
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 
 
 class SafetyChecker:
@@ -33,9 +31,9 @@ class SafetyChecker:
         Initialize the Safety Checker.
         
         Args:
-            model_name: OpenAI model to use for safety checking
+            model_name: Gemini model to use for safety checking
             temperature: LLM temperature (lower for more consistent checks)
-            api_key: OpenAI API key
+            api_key: Gemini API key
         """
         self.model_name = model_name
         self.temperature = temperature
@@ -131,7 +129,7 @@ Provide your evaluation in JSON format:
                     },
                     "evaluation_text": safety_text
                 }
-        except Exception as e:
+        except Exception:
             # Fallback to keyword check
             return self._keyword_check(response)
         
@@ -183,4 +181,5 @@ Provide your evaluation in JSON format:
             List of safety check results
         """
         return [self.check(response, use_llm) for response in responses]
+
 

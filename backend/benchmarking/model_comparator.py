@@ -2,12 +2,12 @@
 Model comparator for comparing different models or configurations.
 """
 
-from typing import List, Dict, Any, Callable, Optional
 from datetime import datetime
+from typing import Any, Callable, Dict, Optional
 
+from ..evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 from ..models import BatchTestResult, TestSuite
 from ..test_runner import BatchRunner
-from ..evaluators import LLMJudgeEvaluator, MetricCalculator, SafetyChecker
 
 
 class ModelComparator:

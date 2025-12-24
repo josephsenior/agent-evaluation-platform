@@ -2,8 +2,8 @@
 Baseline manager for establishing and managing performance baselines.
 """
 
-from typing import Optional, Dict, Any
 from datetime import datetime
+from typing import Any, Dict, Optional
 
 from ..models import Baseline, BatchTestResult
 from ..storage.test_results_db import TestResultsDB

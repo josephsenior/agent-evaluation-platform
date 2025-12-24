@@ -1,4 +1,8 @@
-# Agent Evaluation & Testing Platform
+﻿# Agent Evaluation & Testing Platform
+
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
 
 A comprehensive testing and evaluation framework for AI agents. This platform provides automated testing, quality evaluation, performance benchmarking, and A/B testing capabilities to ensure your agents are production-ready.
 
@@ -74,7 +78,7 @@ cd agent_evaluation_platform
 pip install -r requirements.txt
 
 # Set up environment variables
-export OPENAI_API_KEY="your-api-key-here"
+export GEMINI_API_KEY="your-api-key-here"
 ```
 
 ## Quick Start
@@ -230,11 +234,11 @@ print(f"Winner: {experiment.winner}")
 
 ### Environment Variables
 
-- `OPENAI_API_KEY`: Required for LLM evaluation
+- `GEMINI_API_KEY`: Required for LLM evaluation
 
 ### Model Selection
 
-The platform supports various OpenAI models:
+The platform supports various Gemini models:
 - `gpt-4`: Best quality, higher cost
 - `gpt-4-turbo`: Good balance
 - `gpt-3.5-turbo`: Faster, lower cost
@@ -255,15 +259,41 @@ Here are some recommendations to help you get the most out of the platform:
 
 6. **Regular Testing**: Make testing part of your workflow. Run tests regularly, especially before releases, to catch issues early.
 
+## Tech Stack
+
+- **Python 3.8+**: Core language
+- **LLM-as-a-Judge**: GPT-4 for quality evaluation
+- **Streamlit**: Interactive dashboard
+- **Pydantic**: Data validation
+- **SQLite/PostgreSQL**: Test results storage
+- **JSON/YAML**: Test case formats
+
+## Use Cases
+
+- **Agent Quality Assurance**: Ensure agents meet quality standards before deployment
+- **Performance Monitoring**: Track agent performance over time
+- **A/B Testing**: Compare different agent configurations statistically
+- **Regression Detection**: Catch performance regressions automatically
+- **Benchmarking**: Establish baselines and track improvements
+
 ## Contributing
 
-We'd love to have your contributions! Whether it's bug fixes, new features, or improvements to documentation, your help makes this project better. Feel free to submit a Pull Request and we'll take a look.
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for full details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Support
+## Acknowledgments
 
-If you run into any issues, have questions, or want to contribute, please open an issue on GitHub. We're here to help!
+- LLM-as-a-Judge pattern for quality evaluation
+- Streamlit for the dashboard framework
+- The open-source community for inspiration and tools
+
 
