@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 class EvaluationMetric(str, Enum):
     """Supported evaluation metrics."""
+
     ACCURACY = "accuracy"
     RELEVANCE = "relevance"
     COMPLETENESS = "completeness"
@@ -24,6 +25,7 @@ class EvaluationMetric(str, Enum):
 
 class TestStatus(str, Enum):
     """Test execution status."""
+
     PENDING = "pending"
     RUNNING = "running"
     PASSED = "passed"
@@ -34,6 +36,7 @@ class TestStatus(str, Enum):
 
 class EvaluationResult(BaseModel):
     """Result of a single evaluation."""
+
     query: str
     response: str
     scores: Dict[str, float] = Field(default_factory=dict)
@@ -44,6 +47,7 @@ class EvaluationResult(BaseModel):
 
 class TestCase(BaseModel):
     """A single test case."""
+
     id: str
     name: str
     description: Optional[str] = None
@@ -57,6 +61,7 @@ class TestCase(BaseModel):
 
 class TestResult(BaseModel):
     """Result of a test case execution."""
+
     test_case_id: str
     test_case_name: str
     status: TestStatus
@@ -69,6 +74,7 @@ class TestResult(BaseModel):
 
 class TestSuite(BaseModel):
     """A collection of test cases."""
+
     id: str
     name: str
     description: Optional[str] = None
@@ -80,6 +86,7 @@ class TestSuite(BaseModel):
 
 class BatchTestResult(BaseModel):
     """Result of a batch test execution."""
+
     suite_id: str
     suite_name: str
     total_tests: int
@@ -96,6 +103,7 @@ class BatchTestResult(BaseModel):
 
 class Baseline(BaseModel):
     """Baseline performance metrics."""
+
     id: str
     name: str
     description: Optional[str] = None
@@ -108,6 +116,7 @@ class Baseline(BaseModel):
 
 class Experiment(BaseModel):
     """A/B testing experiment."""
+
     id: str
     name: str
     description: Optional[str] = None
@@ -125,9 +134,9 @@ class Experiment(BaseModel):
 
 class PerformanceMetrics(BaseModel):
     """Performance metrics over time."""
+
     timestamp: datetime
     test_suite_id: str
     metrics: Dict[str, float] = Field(default_factory=dict)
     model_name: Optional[str] = None
     agent_config: Optional[Dict[str, Any]] = Field(default_factory=dict)
-

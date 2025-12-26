@@ -11,12 +11,18 @@ A comprehensive testing and evaluation framework for AI agents. This platform pr
 Building AI agents is one thing, but making sure they actually work well in production is another. This platform gives you the tools you need to:
 
 - **Automated Testing**: Run comprehensive test suites against your agents
+- **Multi-Provider Support**: Use **OpenAI**, **Anthropic**, or **Google (Gemini)** as your evaluation engine
 - **Quality Evaluation**: Use LLM-as-a-Judge to score responses across multiple criteria
 - **Performance Metrics**: Track latency, cost, consistency, and more
 - **Safety Checks**: Detect harmful content, bias, and privacy violations
 - **Benchmarking**: Establish baselines and track performance over time
 - **A/B Testing**: Compare different models or configurations statistically
 - **Regression Testing**: Detect performance regressions automatically
+
+## Dashboard Preview
+
+![Dashboard Overview](assets/screenshots/dashboard_main.png)
+*The main dashboard provides a high-level overview of all test suites and their recent performance.*
 
 ## Key Features
 
@@ -60,6 +66,9 @@ Evaluate agent responses across multiple dimensions:
 - Effect size calculation
 - Winner determination
 
+![A/B Testing Comparison](assets/screenshots/ab_testing.png)
+*Detailed statistical comparison between two agent variants.*
+
 ### Regression Testing
 
 - Compare against baselines
@@ -78,7 +87,9 @@ cd agent_evaluation_platform
 pip install -r requirements.txt
 
 # Set up environment variables
-export GEMINI_API_KEY="your-api-key-here"
+export OPENAI_API_KEY="your-openai-key"
+export ANTHROPIC_API_KEY="your-anthropic-key"
+export GEMINI_API_KEY="your-gemini-key"
 ```
 
 ## Quick Start
@@ -124,10 +135,18 @@ from backend.models import TestSuite
 # Load test suite
 test_suite = TestSuite(**test_suite_data)
 
-# Create evaluators
-llm_judge = LLMJudgeEvaluator(model_name="gpt-4", api_key=api_key)
+# Create evaluators with your preferred provider (openai, anthropic, or google)
+llm_judge = LLMJudgeEvaluator(
+    provider="openai", 
+    model_name="gpt-4", 
+    api_key=os.getenv("OPENAI_API_KEY")
+)
 metric_calculator = MetricCalculator()
-safety_checker = SafetyChecker(model_name="gpt-4", api_key=api_key)
+safety_checker = SafetyChecker(
+    provider="openai", 
+    model_name="gpt-4", 
+    api_key=os.getenv("OPENAI_API_KEY")
+)
 
 # Create runner
 runner = BatchRunner(
@@ -149,6 +168,17 @@ streamlit run frontend/streamlit_app.py
 ```
 
 Open your browser to `http://localhost:8501` to access the interactive dashboard.
+
+## Docker Support
+
+You can also run the entire platform using Docker:
+
+```bash
+# Build and start the container
+docker-compose up --build
+```
+
+The dashboard will be available at `http://localhost:8501`. Make sure to populate your `.env` file with the necessary API keys before running.
 
 ## Project Structure
 
@@ -201,7 +231,7 @@ from backend.storage import TestResultsDB
 results_db = TestResultsDB()
 baseline_manager = BaselineManager(results_db)
 
-# Create baseline from test results
+# Create baseline from test results (supports any provider/model)
 baseline = baseline_manager.create_baseline(
     batch_result=test_results,
     name="Production Baseline v1.0",
@@ -217,12 +247,12 @@ from backend.models import TestSuite, Experiment
 
 experiment_manager = ExperimentManager()
 
-# Create experiment
+# Create experiment (compare different models or configurations)
 experiment = experiment_manager.create_experiment(
-    name="Prompt Comparison",
+    name="Model Comparison",
     test_suite=test_suite,
-    variant_a={"agent_function": agent_a, "model_name": "gpt-4"},
-    variant_b={"agent_function": agent_b, "model_name": "gpt-4"}
+    variant_a={"agent_function": agent_a, "provider": "openai", "model_name": "gpt-4"},
+    variant_b={"agent_function": agent_b, "provider": "anthropic", "model_name": "claude-3-opus"}
 )
 
 # Run experiment
@@ -234,14 +264,19 @@ print(f"Winner: {experiment.winner}")
 
 ### Environment Variables
 
-- `GEMINI_API_KEY`: Required for LLM evaluation
+The platform requires API keys for the LLM providers you intend to use for evaluation:
+
+- `OPENAI_API_KEY`: Required for OpenAI models (GPT-4, etc.)
+- `ANTHROPIC_API_KEY`: Required for Anthropic models (Claude, etc.)
+- `GEMINI_API_KEY`: Required for Google models (Gemini, etc.)
 
 ### Model Selection
 
-The platform supports various Gemini models:
-- `gpt-4`: Best quality, higher cost
-- `gpt-4-turbo`: Good balance
-- `gpt-3.5-turbo`: Faster, lower cost
+The platform supports a wide range of models across providers:
+
+- **OpenAI**: `gpt-4`, `gpt-4-turbo`, `gpt-3.5-turbo`
+- **Anthropic**: `claude-3-opus`, `claude-3-sonnet`, `claude-3-haiku`
+- **Google**: `gemini-1.5-pro`, `gemini-1.5-flash`
 
 ## Best Practices
 
@@ -262,7 +297,7 @@ Here are some recommendations to help you get the most out of the platform:
 ## Tech Stack
 
 - **Python 3.8+**: Core language
-- **LLM-as-a-Judge**: GPT-4 for quality evaluation
+- **LLM-as-a-Judge**: Multi-provider support (OpenAI, Anthropic, Google) via LangChain
 - **Streamlit**: Interactive dashboard
 - **Pydantic**: Data validation
 - **SQLite/PostgreSQL**: Test results storage

@@ -8,7 +8,11 @@ The Agent Evaluation & Testing Platform is designed as a modular, extensible fra
 
 ### 1. Evaluation Layer
 
-The evaluation layer provides multiple ways to assess agent responses:
+The evaluation layer provides multiple ways to assess agent responses and is powered by a multi-provider LLM infrastructure.
+
+#### LLM Factory
+
+The [llm_factory.py](file:///c:/Users/GIGABYTE\Desktop\Portfolio\agent_evaluation_platform\backend\utils\llm_factory.py) serves as the central orchestration point for LLM interactions. It abstracts provider-specific details (OpenAI, Anthropic, Google) using LangChain, allowing the platform to swap evaluation engines seamlessly.
 
 #### LLM-as-a-Judge Evaluator
 

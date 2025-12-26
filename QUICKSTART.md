@@ -5,7 +5,10 @@ Get up and running with the Agent Evaluation & Testing Platform in minutes.
 ## Prerequisites
 
 - Python 3.8+
-- Gemini API key
+- API keys for at least one provider:
+    - **OpenAI** (for GPT models)
+    - **Anthropic** (for Claude models)
+    - **Google** (for Gemini models)
 - pip package manager
 
 ## Installation
@@ -20,13 +23,40 @@ pip install -r requirements.txt
 
 ```bash
 # On Linux/Mac
-export GEMINI_API_KEY="your-api-key-here"
+export OPENAI_API_KEY="sk-..."
+export ANTHROPIC_API_KEY="sk-ant-..."
+export GEMINI_API_KEY="your-gemini-key"
 
 # On Windows (PowerShell)
-$env:GEMINI_API_KEY="your-api-key-here"
+$env:OPENAI_API_KEY="sk-..."
+$env:ANTHROPIC_API_KEY="sk-ant-..."
+$env:GEMINI_API_KEY="your-gemini-key"
 
-# Or create a .env file
-echo "GEMINI_API_KEY=your-api-key-here" > .env
+# Or create a .env file with these keys
+```
+
+## Running with Docker
+
+You can also run the platform using Docker and Docker Compose:
+
+```bash
+# Build and start the Streamlit app
+docker-compose up --build
+```
+
+The app will be available at `http://localhost:8501`.
+
+## Running Tests
+
+To run the unit tests:
+
+```bash
+# Install pytest if not already installed
+pip install pytest
+
+# Run tests
+export PYTHONPATH=$PYTHONPATH:.
+pytest
 ```
 
 ## Quick Examples
@@ -61,10 +91,17 @@ test_suite = TestSuite(
 )
 
 # Create evaluators
-api_key = os.getenv("GEMINI_API_KEY")
-llm_judge = LLMJudgeEvaluator(model_name="gpt-4", api_key=api_key)
+llm_judge = LLMJudgeEvaluator(
+    provider="openai", 
+    model_name="gpt-4", 
+    api_key=os.getenv("OPENAI_API_KEY")
+)
 metric_calculator = MetricCalculator()
-safety_checker = SafetyChecker(model_name="gpt-4", api_key=api_key)
+safety_checker = SafetyChecker(
+    provider="openai", 
+    model_name="gpt-4", 
+    api_key=os.getenv("OPENAI_API_KEY")
+)
 
 # Create runner
 runner = BatchRunner(

@@ -17,7 +17,7 @@ from backend.test_runner import BatchRunner
 def simple_agent(query: str) -> str:
     """
     Simple example agent function.
-    
+
     In production, this would be your actual agent implementation.
     """
     # This is just a placeholder
@@ -29,55 +29,54 @@ def main():
     print("=" * 70)
     print("Agent Evaluation Platform - Simple Test Example")
     print("=" * 70)
+
+    # Get API key from any provider
+    api_key = os.getenv("OPENAI_API_KEY") or os.getenv("ANTHROPIC_API_KEY") or os.getenv("GEMINI_API_KEY")
+    provider = "openai" if os.getenv("OPENAI_API_KEY") else ("anthropic" if os.getenv("ANTHROPIC_API_KEY") else "google")
     
-    # Get API key
-    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        print("Warning: GEMINI_API_KEY not set. LLM evaluation will not work.")
-        print("Set it with: export GEMINI_API_KEY='your-key-here'")
+        print("Warning: No API keys set (OPENAI_API_KEY, ANTHROPIC_API_KEY, or GEMINI_API_KEY).")
+        print("LLM evaluation will not work.")
         return
-    
+
     # Create a simple test case
     test_case = TestCase(
         id="example_001",
         name="Example Test",
         description="A simple example test",
         query="What is machine learning?",
-        expected_metrics={
-            "accuracy": 7.0,
-            "relevance": 7.0
-        }
+        expected_metrics={"accuracy": 7.0, "relevance": 7.0},
     )
-    
+
     # Create test suite
     test_suite = TestSuite(
         id="example_suite",
         name="Example Test Suite",
         description="A simple example test suite",
-        test_cases=[test_case]
+        test_cases=[test_case],
     )
-    
+
     print(f"\nRunning test suite: {test_suite.name}")
     print(f"Test cases: {len(test_suite.test_cases)}")
-    
+
     # Create evaluators
-    llm_judge = LLMJudgeEvaluator(model_name="gpt-4", api_key=api_key)
+    llm_judge = LLMJudgeEvaluator(provider=provider, model_name="gpt-4" if provider == "openai" else "claude-3-opus" if provider == "anthropic" else "gemini-pro", api_key=api_key)
     metric_calculator = MetricCalculator()
-    safety_checker = SafetyChecker(model_name="gpt-4", api_key=api_key)
-    
+    safety_checker = SafetyChecker(provider=provider, model_name="gpt-4" if provider == "openai" else "claude-3-opus" if provider == "anthropic" else "gemini-pro", api_key=api_key)
+
     # Create runner
     runner = BatchRunner(
         agent_function=simple_agent,
         llm_judge=llm_judge,
         metric_calculator=metric_calculator,
         safety_checker=safety_checker,
-        model_name="gpt-4"
+        model_name="gpt-4",
     )
-    
+
     # Run test suite
     print("\nExecuting tests...")
     batch_result = runner.run_suite(test_suite)
-    
+
     # Display results
     print("\n" + "=" * 70)
     print("TEST RESULTS")
@@ -87,23 +86,23 @@ def main():
     print(f"Failed: {batch_result.failed}")
     print(f"Errors: {batch_result.errors}")
     print(f"Execution Time: {batch_result.total_execution_time:.2f}s")
-    
+
     if batch_result.average_scores:
         print("\nAverage Scores:")
         for metric, score in batch_result.average_scores.items():
             print(f"  {metric}: {score:.2f}")
-    
+
     # Individual results
     print("\nIndividual Test Results:")
     for result in batch_result.test_results:
         print(f"\n  {result.test_case_name}: {result.status.value}")
         if result.evaluation_result:
-            print(f"    Overall Score: {result.evaluation_result.scores.get('overall', 'N/A')}")
+            print(
+                f"    Overall Score: {result.evaluation_result.scores.get('overall', 'N/A')}"
+            )
             if result.error_message:
                 print(f"    Error: {result.error_message}")
 
 
 if __name__ == "__main__":
     main()
-
-
